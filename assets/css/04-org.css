@@ -53,32 +53,33 @@
   color: var(--ink-secondary);
 }
 
-/* Subtle Org outline star markers matching go-org heading levels */
+/* Cute outline markers for go-org heading levels (◆ / • / ▸) */
 .org-content h2::before,
 .org-content h3::before,
 .org-content h4::before {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans, inherit);
   font-weight: 400;
   margin-right: 0.48rem;
-  font-size: 0.76em;
-  vertical-align: 0.04em;
+  font-size: 0.7em;
+  vertical-align: 0.12em;
   user-select: none;
 }
 
 .org-content h2::before {
-  content: "*";
+  content: "◆";
   color: var(--accent);
   opacity: 0.72;
 }
 
 .org-content h3::before {
-  content: "**";
+  content: "•";
+  font-size: 1em;
   color: var(--sem-definition);
   opacity: 0.68;
 }
 
 .org-content h4::before {
-  content: "***";
+  content: "▸";
   color: var(--sem-remark);
   opacity: 0.62;
 }
