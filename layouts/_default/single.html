@@ -1,0 +1,150 @@
+{{ define "main" }}
+<div class="reading-progress" aria-hidden="true"></div>
+{{- $showToc := and (ne .Params.toc false) (gt (len .TableOfContents) 32) -}}
+<article class="article-shell{{ if $showToc }} has-toc{{ end }}">
+  {{- if $showToc }}
+  <aside class="article-toc" aria-label="Table of contents">
+    <div class="article-toc__sticky">
+      <div class="article-toc__heading">Outline</div>
+      <nav class="article-toc__nav" id="toc-nav">
+        {{ .TableOfContents }}
+      </nav>
+    </div>
+  </aside>
+  {{- end }}
+
+  <div class="article-main measure">
+    {{- with .Params.eyecatch }}
+      {{- $img := resources.Get . -}}
+      {{- if $img }}
+        {{- $banner1440 := $img.Resize "1440x webp q82" -}}
+        {{- $banner720 := $img.Resize "720x webp q80" -}}
+        <figure class="article-eyecatch">
+          <img
+            src="{{ $banner1440.RelPermalink }}"
+            srcset="{{ $banner720.RelPermalink }} 720w, {{ $banner1440.RelPermalink }} 1440w"
+            sizes="(min-width: 46rem) 44rem, 100vw"
+            width="{{ $banner1440.Width }}"
+            height="{{ $banner1440.Height }}"
+            alt="{{ $.Title }}"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </figure>
+      {{- end }}
+    {{- end }}
+
+    <header class="article-header">
+      {{- with .Params.tags }}
+      <div class="article-header__tags">
+        {{- range . }}
+        <a class="org-tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <h1 class="article-header__title">{{ .Title }}</h1>
+
+      {{- with .Description }}
+      <p class="article-header__desc">{{ . }}</p>
+      {{- end }}
+
+      <dl class="org-meta-bar">
+        {{- if not .Date.IsZero }}
+        <div class="org-meta-bar__item">
+          <dt>DATE</dt>
+          <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
+        </div>
+        {{- end }}
+        {{- if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+        <div class="org-meta-bar__item">
+          <dt>MODIFIED</dt>
+          <dd><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time></dd>
+        </div>
+        {{- end }}
+        {{- with .Params.author | default site.Params.author }}
+        <div class="org-meta-bar__item">
+          <dt>AUTHOR</dt>
+          <dd>{{ . }}</dd>
+        </div>
+        {{- end }}
+        <div class="org-meta-bar__item">
+          <dt>READ</dt>
+          <dd>{{ .ReadingTime }} min</dd>
+        </div>
+        {{- if .Draft }}
+        <div class="org-meta-bar__item">
+          <dt>STATE</dt>
+          <dd><span class="badge-draft">DRAFT</span></dd>
+        </div>
+        {{- end }}
+      </dl>
+
+      {{- with .Params.prerequisites }}
+      <div class="concept-deps">
+        <span class="concept-deps__label">Prerequisites</span>
+        <span class="concept-deps__items">
+          {{- if reflect.IsSlice . -}}
+            {{- delimit . " · " -}}
+          {{- else -}}
+            {{- . -}}
+          {{- end -}}
+        </span>
+      </div>
+      {{- end }}
+    </header>
+
+    {{- if $showToc }}
+    <details class="mobile-toc">
+      <summary class="mobile-toc__summary">Outline</summary>
+      <div class="mobile-toc__body">
+        {{ .TableOfContents }}
+      </div>
+    </details>
+    {{- end }}
+
+    <div class="org-content article-body" id="article-body">
+      {{ .Content }}
+    </div>
+
+    {{- $related := site.RegularPages.Related . | first 4 -}}
+    {{- if gt (len $related) 0 }}
+    <section class="related-notes" aria-labelledby="related-heading">
+      <h2 class="related-notes__title" id="related-heading">Connected Notes</h2>
+      <ul class="related-notes__list">
+        {{- range $related }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <span class="related-notes__name">{{ .Title }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- if or .PrevInSection .NextInSection }}
+    <nav class="article-pager" aria-label="Post navigation">
+      {{- with .PrevInSection }}
+      <a class="article-pager__link article-pager__link--prev" href="{{ .RelPermalink }}">
+        <span class="article-pager__dir">← Previous</span>
+        <span class="article-pager__name">{{ .Title }}</span>
+      </a>
+      {{- else }}
+      <span></span>
+      {{- end }}
+      {{- with .NextInSection }}
+      <a class="article-pager__link article-pager__link--next" href="{{ .RelPermalink }}">
+        <span class="article-pager__dir">Next →</span>
+        <span class="article-pager__name">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+
+  <aside class="article-marginalia" id="marginalia-rail" aria-label="Margin notes"></aside>
+</article>
+{{ end }}

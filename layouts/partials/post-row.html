@@ -1,0 +1,25 @@
+{{- $tagSlugs := slice -}}
+{{- range .Params.tags }}{{ $tagSlugs = $tagSlugs | append (. | urlize) }}{{ end -}}
+<li class="post-row" data-tags="{{ delimit $tagSlugs "," }}">
+  <a class="post-row__link" href="{{ .RelPermalink }}">
+    <span class="post-row__main">
+      <span class="post-row__title">
+        {{- .Title -}}
+        {{- if .Draft }} <span class="badge-draft">draft</span>{{ end -}}
+      </span>
+      {{- with .Description }}
+      <span class="post-row__desc">{{ . }}</span>
+      {{- end }}
+    </span>
+    <time class="post-row__date" datetime="{{ .Date.Format "2006-01-02" }}">
+      {{ .Date.Format "Jan 02" }}
+    </time>
+  </a>
+  {{- with .Params.tags }}
+  <div class="post-row__tags">
+    {{- range . }}
+    <a class="org-tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>
+    {{- end }}
+  </div>
+  {{- end }}
+</li>

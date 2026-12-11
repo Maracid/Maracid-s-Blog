@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="archive measure">
+  <header class="archive-header">
+    <h1 class="archive-header__title">
+      {{- if eq .Kind "term" -}}
+        <span class="archive-header__prefix">#</span>{{ .Title }}
+      {{- else -}}
+        {{ .Title }}
+      {{- end -}}
+    </h1>
+    {{- with .Description }}
+    <p class="archive-header__desc">{{ . }}</p>
+    {{- end }}
+    {{- if eq .Kind "term" }}
+    <p class="archive-header__back"><a href="{{ "/tags/" | relURL }}">← All topics</a></p>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="org-content archive-intro">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  {{- $pages := .Pages.ByDate.Reverse -}}
+  {{- if and (ne .Kind "term") (gt (len site.Taxonomies.tags) 0) }}
+  <div class="topic-filter" role="region" aria-label="Filter by topic">
+    <button type="button" class="topic-pill is-active" data-filter-tag="all">All</button>
+    {{- range $name, $taxonomy := site.Taxonomies.tags }}
+    <button type="button" class="topic-pill" data-filter-tag="{{ $name | urlize }}">#{{ $name }} <span class="topic-pill__count">{{ len $taxonomy }}</span></button>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if gt (len $pages) 0 }}
+    {{- range $pages.GroupByDate "2006" }}
+    <section class="archive-year" data-year-group>
+      <h2 class="archive-year__label">{{ .Key }}</h2>
+      <ul class="post-list">
+        {{- range .Pages }}
+        {{- partial "post-row.html" . -}}
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- else }}
+    <p class="empty-state">No notes published here yet.</p>
+  {{- end }}
+</section>
+{{ end }}

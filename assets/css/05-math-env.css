@@ -1,0 +1,196 @@
+/* ==========================================================================
+   05. Mathematical & Semantic Special Blocks + KaTeX Dark Typography
+   ========================================================================== */
+
+/* Unified Semantic Environment Family:
+   Matches Hugo go-org output for:
+   #+begin_definition, #+begin_theorem, #+begin_lemma, #+begin_proposition,
+   #+begin_corollary, #+begin_proof, #+begin_remark, #+begin_note,
+   #+begin_warning, #+begin_example (as special block), #+begin_derivation */
+
+.org-content .definition,
+.org-content .theorem,
+.org-content .lemma,
+.org-content .proposition,
+.org-content .corollary,
+.org-content .proof,
+.org-content .remark,
+.org-content .note,
+.org-content .warning,
+.org-content .caution,
+.org-content .math-example {
+  --env-color: var(--sem-theorem);
+  --env-label: "Note";
+  position: relative;
+  margin: 1.5rem 0 1.7rem;
+  padding: 0.95rem 1.2rem 1rem 1.25rem;
+  background: var(--bg-surface);
+  background-image: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--env-color);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.org-content .definition::before,
+.org-content .theorem::before,
+.org-content .lemma::before,
+.org-content .proposition::before,
+.org-content .corollary::before,
+.org-content .proof::before,
+.org-content .remark::before,
+.org-content .note::before,
+.org-content .warning::before,
+.org-content .caution::before,
+.org-content .math-example::before {
+  content: attr(data-env-title);
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--env-color);
+}
+
+/* Fallback labels when JS hasn't populated data-env-title */
+.org-content .definition:not([data-env-title])::before { content: "Definition"; }
+.org-content .theorem:not([data-env-title])::before { content: "Theorem"; }
+.org-content .lemma:not([data-env-title])::before { content: "Lemma"; }
+.org-content .proposition:not([data-env-title])::before { content: "Proposition"; }
+.org-content .corollary:not([data-env-title])::before { content: "Corollary"; }
+.org-content .proof:not([data-env-title])::before { content: "Proof"; }
+.org-content .remark:not([data-env-title])::before { content: "Remark"; }
+.org-content .note:not([data-env-title])::before { content: "Note"; }
+.org-content .warning:not([data-env-title])::before { content: "Warning"; }
+.org-content .caution:not([data-env-title])::before { content: "Caution"; }
+.org-content .math-example:not([data-env-title])::before { content: "Example"; }
+
+/* Semantic Color Assignments */
+.org-content .definition { --env-color: var(--sem-definition); }
+.org-content .theorem,
+.org-content .lemma,
+.org-content .proposition,
+.org-content .corollary { --env-color: var(--sem-theorem); }
+.org-content .proof {
+  --env-color: var(--sem-proof);
+  background: var(--bg-proof);
+  border-left-style: solid;
+}
+.org-content .remark,
+.org-content .note,
+.org-content .math-example { --env-color: var(--sem-remark); }
+.org-content .warning,
+.org-content .caution { --env-color: var(--sem-warning); }
+
+/* Italicized academic statement body for Theorem/Lemma/Proposition/Corollary */
+.org-content .theorem > p,
+.org-content .lemma > p,
+.org-content .proposition > p,
+.org-content .corollary > p {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-strong);
+}
+
+.org-content .definition > :last-child,
+.org-content .theorem > :last-child,
+.org-content .lemma > :last-child,
+.org-content .proposition > :last-child,
+.org-content .corollary > :last-child,
+.org-content .proof > :last-child,
+.org-content .remark > :last-child,
+.org-content .note > :last-child,
+.org-content .warning > :last-child,
+.org-content .caution > :last-child,
+.org-content .math-example > :last-child {
+  margin-bottom: 0;
+}
+
+/* QED Square (□) at the end of Proof */
+.org-content .proof::after {
+  content: "□";
+  display: block;
+  text-align: right;
+  margin-top: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+/* Collapsible Derivations & Details (#+begin_details / #+begin_derivation / native <details>) */
+.org-content details,
+.org-content .org-fold {
+  margin: 1.4rem 0 1.6rem;
+  background: var(--bg-surface);
+  background-image: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--sem-proof);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  overflow: hidden;
+}
+
+.org-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.org-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.org-content details > summary::before {
+  content: "▸";
+  color: var(--accent);
+  font-size: 0.85em;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.org-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.org-content details > summary:hover {
+  color: var(--ink-strong);
+  background: var(--hover-tint);
+}
+
+.org-content details > .org-fold__body {
+  padding: 0.25rem 1.2rem 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.org-content details > .org-fold__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* KaTeX Math Rendering on Soft Charcoal Canvas */
+.math-display,
+.katex-display {
+  margin: 1.35rem 0;
+  padding: 0.45rem 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+.katex {
+  font-size: 1.04em;
+  color: var(--ink-strong);
+}
+
+.katex-display > .katex {
+  text-align: center;
+}

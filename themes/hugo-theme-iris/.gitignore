@@ -1,9 +1,0 @@
-.DS_Store
-*~
-.idea/
-.vscode/
-
-public
-node_modules
-
-.codex/

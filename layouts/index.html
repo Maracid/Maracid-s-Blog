@@ -1,0 +1,56 @@
+{{ define "main" }}
+<article class="dossier measure">
+  <header class="identity-hero">
+    {{- with site.Params.avatar }}
+      {{- $avatarRes := resources.Get . -}}
+      {{- if $avatarRes }}
+        {{- $avatar := $avatarRes.Fill "224x224 Center webp q85" -}}
+        <div class="identity-hero__avatar-frame">
+          <img
+            class="identity-hero__avatar"
+            src="{{ $avatar.RelPermalink }}"
+            width="112"
+            height="112"
+            alt="{{ site.Params.author | default site.Title }}"
+            decoding="async"
+          >
+        </div>
+      {{- end }}
+    {{- end }}
+
+    <h1 class="identity-hero__title">{{ site.Title }}</h1>
+    {{- with site.Params.description }}
+    <p class="identity-hero__tagline">{{ . }}</p>
+    {{- end }}
+
+    <div class="identity-hero__links">
+      {{- with site.Params.email }}
+      <a href="mailto:{{ . }}">Email</a>
+      <span class="identity-hero__sep" aria-hidden="true">·</span>
+      {{- end }}
+      <a href="{{ "/posts/" | relURL }}">Posts</a>
+      <span class="identity-hero__sep" aria-hidden="true">·</span>
+      <a href="{{ "index.xml" | relURL }}" type="application/rss+xml">RSS</a>
+    </div>
+  </header>
+
+  {{- $recent := first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- if gt (len $recent) 0 }}
+  <section class="home-recent" aria-labelledby="home-recent-heading">
+    <div class="home-recent__head">
+      <h2 class="home-recent__title" id="home-recent-heading">Recent Writing</h2>
+      <a class="home-recent__all" href="{{ "/posts/" | relURL }}">All posts →</a>
+    </div>
+    <ul class="post-list">
+      {{- range $recent }}
+      {{- partial "post-row.html" . -}}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <div class="org-content dossier__body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

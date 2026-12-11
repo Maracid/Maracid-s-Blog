@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__meta">
+      <span>© {{ now.Format "2006" }} {{ site.Params.author | default site.Title }}</span>
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <span>Written in Org-mode</span>
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </p>
+    <button type="button" class="kbd-trigger" id="open-shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+      <kbd>?</kbd>
+      <span class="kbd-trigger__label">keys</span>
+    </button>
+  </div>
+</footer>

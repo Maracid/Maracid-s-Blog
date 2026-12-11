@@ -1,20 +1,17 @@
-{{ with hugo.Data.friends }}
-<div class="friend-links">
-  {{ range . }}
-  {{ $name := .name }}
-  {{ $url := .url }}
-  <a class="friend-links__item" href="{{ $url }}">
-    {{ with .avatar }}
-    <img class="friend-links__avatar" src="{{ . }}" alt="{{ $name }}" loading="lazy">
-    {{ else }}
-    <span class="friend-links__avatar" aria-hidden="true">{{ index (split $name "") 0 }}</span>
-    {{ end }}
-    <span class="friend-links__text">
-      <span class="friend-links__name">{{ $name }}</span>
-      {{ with .desc }}<span class="friend-links__desc">{{ . }}</span>{{ end }}
-      <span class="friend-links__url">{{ $url | replaceRE `^https?://` "" | strings.TrimSuffix "/" }}</span>
+{{- $friends := hugo.Data.friends -}}
+{{- if $friends -}}
+<div class="friend-grid" role="list">
+  {{- range $friends }}
+  <a class="friend-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer" role="listitem">
+    <span class="friend-card__head">
+      <span class="friend-card__name">{{ .name }}</span>
+      <span class="friend-card__arrow" aria-hidden="true">↗</span>
     </span>
+    {{- with .desc }}
+    <span class="friend-card__desc">{{ . }}</span>
+    {{- end }}
+    <span class="friend-card__host">{{ (urls.Parse .url).Host }}</span>
   </a>
-  {{ end }}
+  {{- end }}
 </div>
-{{ end }}
+{{- end -}}

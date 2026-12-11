@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="page-{{ .Kind }}{{ if .IsHome }} page-home{{ end }}{{ with .Section }} section-{{ . }}{{ end }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    {{- block "main" . }}{{ end -}}
+  </main>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  {{- partial "footer.html" . -}}
+  {{- partial "shortcuts-modal.html" . -}}
+
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+</body>
+</html>

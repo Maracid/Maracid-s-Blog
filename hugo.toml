@@ -1,12 +1,25 @@
 baseURL = 'https://blog.maracid.work/'
 locale = 'en-us'
 title = "Maracid's Blog"
-theme = "hugo-theme-iris"
-
 enableRobotsTXT = true
+enableGitInfo = false
 
 [security]
   allowContent = ['^text/markdown$', '^text/org$']
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    tabWidth = 4
+    guessSyntax = true
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 4
+    ordered = false
 
 [menus]
   [[menus.main]]
@@ -16,46 +29,20 @@ enableRobotsTXT = true
     weight = 1
 
   [[menus.main]]
-    identifier = 'rss'
-    name       = 'RSS'
-    url        = '/index.xml'
-    weight     = 2
+    identifier = "tags"
+    name = "Topics"
+    url = "/tags/"
+    weight = 2
 
-[module]
-  [[module.mounts]]
-    source = "assets"
-    target = "assets"
-
-  [[module.mounts]]
-    source = "static"
-    target = "static"
-
-  [[module.mounts]]
-    source = "node_modules/reveal.js"
-    target = "assets/reveal.js"
-
-  [[module.mounts]]
-    source = "node_modules/hotkeys-js"
-    target = "assets/hotkeys-js"
-
-  [[module.mounts]]
-    source = "node_modules/mermaid"
-    target = "assets/mermaid"
-
-  [[module.mounts]]
-    source = "node_modules/mathjax"
-    target = "assets/mathjax"
-
-  [[module.mounts]]
-    source = "node_modules/mathjax/es5/output/chtml/fonts/woff-v2"
-    target = "static/mathjax/es5/output/chtml/fonts/woff-v2"
+  [[menus.main]]
+    identifier = "rss"
+    name = "RSS"
+    url = "/index.xml"
+    weight = 3
 
 [params]
-  title = "Maracid's Blog"
   description = 'A Place Write Something'
-  themeColor = '#363636'
-
-  [params.icon]
-    favicon = '/favicon/favicon64.ico'
-    x180    = '/favicon/apple-icon-180x180.png'
-    mstile  = '/favicon/ms-icon-150x150.png'
+  author = 'Maracid'
+  email = 'Maracid@proton.me'
+  avatar = 'images/youmu.png'
+  math = true

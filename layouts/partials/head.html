@@ -1,0 +1,91 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181a1f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+{{- $pageTitle := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+{{- $pageDesc := site.Params.description -}}
+{{- with .Description }}{{ $pageDesc = . }}{{ end -}}
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $pageDesc }}">
+{{- with site.Params.author }}
+<meta name="author" content="{{ . }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- /* Open Graph & Twitter */ -}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $pageDesc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- $hasEyecatch := false -}}
+{{- $ogImageURL := "" -}}
+{{- with .Params.eyecatch -}}
+  {{- with resources.Get . -}}
+    {{- $ogImg := .Resize "1200x webp q80" -}}
+    {{- $ogImageURL = $ogImg.Permalink -}}
+    {{- $hasEyecatch = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $hasEyecatch -}}
+  {{- with site.Params.avatar -}}
+    {{- with resources.Get . -}}
+      {{- $ogImg := .Fill "512x512 Center webp q85" -}}
+      {{- $ogImageURL = $ogImg.Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $ogImageURL }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if $hasEyecatch }}summary_large_image{{ else }}summary{{ end }}">
+
+{{- /* Favicons */ -}}
+<link rel="icon" href="{{ "favicon/favicon64.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ "favicon/favicon-512.png" | relURL }}" sizes="512x512">
+<link rel="apple-touch-icon" href="{{ "favicon/apple-icon-180x180.png" | relURL }}">
+
+{{- /* RSS */ -}}
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}
+
+{{- /* Fonts */ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+
+{{- /* Bundled modular CSS via Hugo Pipes */ -}}
+{{- $cssFiles := slice
+  (resources.Get "css/01-tokens.css")
+  (resources.Get "css/02-base.css")
+  (resources.Get "css/03-homepage.css")
+  (resources.Get "css/04-org.css")
+  (resources.Get "css/05-math-env.css")
+  (resources.Get "css/06-components.css")
+-}}
+{{- $styles := $cssFiles | resources.Concat "css/bundle.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">
+
+{{- /* KaTeX math rendering when math is enabled */ -}}
+{{- $hasMath := or (.Params.math) (and (ne .Params.math false) (site.Params.math) (.IsPage)) -}}
+{{- if $hasMath }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    throwOnError: false
+  });"></script>
+{{- end }}

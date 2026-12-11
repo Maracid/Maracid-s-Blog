@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="archive measure">
+  <header class="archive-header">
+    <h1 class="archive-header__title">Topics</h1>
+    <p class="archive-header__desc">Concept index across notes — organized by <code>#+FILETAGS:</code>.</p>
+  </header>
+
+  {{- $terms := .Data.Terms.ByCount -}}
+  {{- if gt (len $terms) 0 }}
+  <div class="concept-grid">
+    {{- range $terms }}
+    <a class="concept-card" href="{{ .Page.RelPermalink }}">
+      <span class="concept-card__head">
+        <span class="concept-card__name"><span class="concept-card__hash">#</span>{{ .Page.Title }}</span>
+        <span class="concept-card__count">{{ .Count }}</span>
+      </span>
+      {{- with first 2 .Pages }}
+      <span class="concept-card__preview">
+        {{- range $i, $p := . }}{{ if $i }} · {{ end }}{{ $p.Title }}{{ end -}}
+      </span>
+      {{- end }}
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="empty-note-box">
+    <p>No topics indexed yet. Add <code>#+FILETAGS: :math:graph-theory:</code> to any <code>.org</code> note to start weaving your concept web.</p>
+  </div>
+  {{- end }}
+</section>
+{{ end }}

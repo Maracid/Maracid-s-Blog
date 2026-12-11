@@ -1,0 +1,575 @@
+/* ==========================================================================
+   04. Org-mode Native Typography, Outlines, Tables, Code & Primitives
+   ========================================================================== */
+
+/* Outliner-Native Heading Hierarchy (* / ** / *** / ****) */
+.org-content > :first-child {
+  margin-top: 0;
+}
+
+.org-content h1,
+.org-content h2,
+.org-content h3,
+.org-content h4 {
+  position: relative;
+  color: var(--ink-strong);
+  font-weight: 550;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.018em;
+}
+
+/* Org * -> h2 (.outline-2), ** -> h3 (.outline-3), *** -> h4 (.outline-4) */
+.org-content .outline-2 {
+  margin-top: 2.6rem;
+}
+
+.org-content > .outline-2:first-child {
+  margin-top: 0;
+}
+
+.org-content h2 {
+  font-size: var(--text-h2);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.org-content h3 {
+  font-size: 1.16rem;
+  margin: 2.1rem 0 0.8rem;
+  color: var(--ink-h3);
+}
+
+.org-content h4 {
+  font-size: 1.02rem;
+  margin: 1.6rem 0 0.6rem;
+  color: var(--ink-primary);
+}
+
+.org-content h5 {
+  font-size: 0.92rem;
+  font-family: var(--font-mono);
+  margin: 1.35rem 0 0.45rem;
+  color: var(--ink-secondary);
+}
+
+/* Subtle Org outline star markers matching go-org heading levels */
+.org-content h2::before,
+.org-content h3::before,
+.org-content h4::before {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  margin-right: 0.48rem;
+  font-size: 0.76em;
+  vertical-align: 0.04em;
+  user-select: none;
+}
+
+.org-content h2::before {
+  content: "*";
+  color: var(--accent);
+  opacity: 0.72;
+}
+
+.org-content h3::before {
+  content: "**";
+  color: var(--sem-definition);
+  opacity: 0.68;
+}
+
+.org-content h4::before {
+  content: "***";
+  color: var(--sem-remark);
+  opacity: 0.62;
+}
+
+/* Gentle section folding button injected by main.js on .outline-2 / .outline-3 */
+.outline-fold-btn {
+  position: absolute;
+  left: -1.55rem;
+  top: 0.22em;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.org-content h2:hover .outline-fold-btn,
+.org-content h3:hover .outline-fold-btn,
+.outline-fold-btn:focus-visible,
+.outline-fold-btn[aria-expanded="false"] {
+  opacity: 1;
+}
+
+.outline-fold-btn:hover {
+  color: var(--accent);
+}
+
+.outline-fold-btn[aria-expanded="false"] {
+  transform: rotate(-90deg);
+  color: var(--accent);
+}
+
+.outline-section-hidden {
+  display: none !important;
+}
+
+.heading-anchor {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin-left: 0.4em;
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.org-content h2:hover .heading-anchor,
+.org-content h3:hover .heading-anchor,
+.org-content h4:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Paragraphs & #+ATTR_HTML :class lead */
+.org-content p {
+  margin: 0 0 1.15rem;
+}
+
+.org-content p.lead {
+  font-size: 1.09rem;
+  line-height: 1.72;
+  color: var(--ink-strong);
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.org-content strong,
+.org-content b {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.org-content em,
+.org-content i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04em;
+  color: var(--ink-em);
+}
+
+.org-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 2.25rem 0;
+}
+
+/* Lists */
+.org-content ul,
+.org-content ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.45rem;
+}
+
+.org-content li {
+  margin-bottom: 0.4rem;
+}
+
+.org-content li > ul,
+.org-content li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.org-content ul li::marker {
+  color: var(--ink-muted);
+}
+
+.org-content ol li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--ink-muted);
+}
+
+/* Description lists (Org `term :: description`) */
+.org-content dl {
+  margin: 0 0 1.25rem;
+}
+
+.org-content dt {
+  font-weight: 550;
+  color: var(--ink-strong);
+  margin-top: 0.75rem;
+}
+
+.org-content dd {
+  margin: 0.2rem 0 0 1.25rem;
+  color: var(--ink-secondary);
+}
+
+/* Org Inline Primitives: ~code~ vs =verbatim= */
+.org-content code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14em 0.4em;
+  border-radius: 4px;
+  background: var(--bg-inline-code);
+  color: var(--code-ink);
+  border: 1px solid var(--code-border);
+}
+
+.org-content code.verbatim {
+  background: var(--bg-verbatim);
+  color: var(--sem-verbatim);
+  border-color: var(--verbatim-border);
+}
+
+/* Org TODO / DONE / Timestamps / Tags */
+.org-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.org-tag:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent-border);
+}
+
+.todo-keyword,
+.org-todo {
+  font-family: var(--font-mono);
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.12em 0.42em;
+  border-radius: 4px;
+  margin-right: 0.45em;
+  vertical-align: 0.08em;
+}
+
+.todo-keyword.todo,
+.org-todo.is-todo {
+  color: var(--sem-todo);
+  background: var(--todo-bg);
+  border: 1px solid var(--todo-border);
+}
+
+.todo-keyword.done,
+.org-todo.is-done {
+  color: var(--sem-done);
+  background: var(--done-bg);
+  border: 1px solid var(--done-border);
+}
+
+.timestamp {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--ink-muted);
+}
+
+/* Org Tables: gracefully adapts both Key-Value Dossier tables and Data tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.35rem 0 1.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  background-image: var(--bg-elevated);
+}
+
+.org-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.org-content th,
+.org-content td {
+  padding: 0.65rem 0.95rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.org-content th.align-right,
+.org-content td.align-right {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.org-content th.align-center,
+.org-content td.align-center {
+  text-align: center;
+}
+
+.org-content thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  background: var(--hover-tint);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.org-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.org-content tbody tr:hover td {
+  background: var(--row-hover-bg);
+}
+
+/* Key-value profile table refinement on homepage dossier */
+.dossier__body table td:first-child,
+.dossier__body table th:first-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  width: 34%;
+  white-space: nowrap;
+}
+
+.dossier__body table thead th {
+  text-transform: none;
+  font-size: 0.9rem;
+  color: var(--ink-strong);
+}
+
+.dossier__body table thead th:first-child {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+/* #+begin_src Code Blocks */
+.org-content .src,
+.org-content .highlight {
+  position: relative;
+  margin: 1.35rem 0 1.6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.org-content .src .highlight {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.code-header__lang {
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+
+.code-copy-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.12rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.code-copy-btn:hover {
+  color: var(--ink-strong);
+  border-color: var(--border-default);
+}
+
+.code-copy-btn.is-copied {
+  color: var(--sem-done);
+}
+
+.org-content pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.62;
+  background: transparent;
+  color: var(--ink-primary);
+  tab-size: 4;
+}
+
+.org-content pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* #+begin_example & #+begin_verse */
+.org-content pre.example {
+  margin: 1.3rem 0 1.5rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--ink-faint);
+  border-radius: var(--radius-md);
+  color: var(--ink-secondary);
+}
+
+.org-content .verse {
+  margin: 1.4rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--border-default);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+}
+
+/* #+begin_quote */
+.org-content blockquote {
+  margin: 1.4rem 0 1.55rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-surface);
+  background-image: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 2.5px solid var(--sem-remark);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--ink-secondary);
+}
+
+.org-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Figures & #+CAPTION academic presentation */
+.org-content figure {
+  margin: 1.75rem 0;
+  padding: 0.85rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.org-content figure img {
+  display: block;
+  margin-inline: auto;
+  border-radius: var(--radius-sm);
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+.org-content figcaption {
+  margin-top: 0.7rem;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Dark-canvas friendly diagrams (Graphviz/Mermaid/white-bg figures via :class invert-dark or diagram) */
+.org-content .diagram img,
+.org-content img.diagram,
+.org-content .invert-dark img,
+.org-content img.invert-dark {
+  filter: var(--diagram-filter);
+  border-radius: var(--radius-sm);
+}
+
+/* Org Footnotes & Bidirectional Jump Highlight */
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.footnote-reference {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  vertical-align: super;
+  text-decoration: none;
+  padding: 0 0.15em;
+}
+
+.footnote-definition {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-base) var(--ease);
+}
+
+.footnote-definition:target {
+  background: var(--accent-soft);
+}
+
+.footnote-definition sup {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+/* Tokenized Chroma Syntax Highlighting */
+.chroma { color: var(--syn-name); background-color: transparent; }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs { color: var(--syn-comment); font-style: italic; }
+.chroma .cp, .chroma .cpf { color: var(--syn-preproc); }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr { color: var(--syn-keyword); }
+.chroma .kt { color: var(--syn-type); }
+.chroma .n, .chroma .nx { color: var(--syn-name); }
+.chroma .na { color: var(--syn-attr); }
+.chroma .nb { color: var(--syn-builtin); }
+.chroma .nc { color: var(--syn-class); }
+.chroma .nf, .chroma .fm { color: var(--syn-func); }
+.chroma .nv, .chroma .vi { color: var(--syn-var); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .s1, .chroma .s2, .chroma .sh { color: var(--syn-string); }
+.chroma .se { color: var(--syn-escape); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .mo { color: var(--syn-number); }
+.chroma .o, .chroma .ow { color: var(--syn-op); }
+.chroma .p { color: var(--syn-punct); }
+.chroma .gd { color: var(--syn-del); background-color: var(--syn-del-bg); }
+.chroma .gi { color: var(--syn-ins); background-color: var(--syn-ins-bg); }

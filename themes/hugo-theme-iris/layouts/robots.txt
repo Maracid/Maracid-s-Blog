@@ -1,3 +1,0 @@
-User-agent: *
-
-Sitemap: {{ strings.TrimRight "/" .Site.BaseURL }}/sitemap.xml
